@@ -54,6 +54,16 @@ jobs:
           COMPARE: 0
         run: make -j${nproc} all
 
+      - name: Upload built ROMs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokeemerald-roms
+          path: |
+            pokeemerald.gba
+            pokeemerald_modern.gba
+          if-no-files-found: warn
+
       - name: Move symfiles
         if: ${{ github.event_name == 'push' }}
         run: |
