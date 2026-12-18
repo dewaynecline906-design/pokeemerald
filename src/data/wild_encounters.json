@@ -2043,17 +2043,17 @@
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_BELDUM"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 9,
                 "max_level": 9,
-                "species": "SPECIES_BELDUM"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 11,
                 "max_level": 11,
-                "species": "SPECIES_BELDUM"
+                "species": "SPECIES_ARON"
               },
               {
                 "min_level": 10,
@@ -2063,7 +2063,7 @@
               {
                 "min_level": 9,
                 "max_level": 9,
-                "species": "SPECIES_MEDITITE"
+                "species": "SPECIES_ABRA"
               },
               {
                 "min_level": 10,
@@ -2462,7 +2462,7 @@
               {
                 "min_level": 10,
                 "max_level": 10,
-                "species": "SPECIES_MEDITITE"
+                "species": "SPECIES_ABRA"
               },
               {
                 "min_level": 10,
