@@ -2658,11 +2658,13 @@ void SetMoveEffect(bool8 primary, u8 certain)
                 else if (gCurrentMove == MOVE_LEAF_BLADE)
                     extraStat = STAT_ATK;
 
+                // Apply the companion stat first so the primary stat remains in the
+                // battle text buffer used by the standard stat-up message.
+                if (extraStat != 0xFF)
+                    ChangeStatBuffs(SET_STAT_BUFF_VALUE(1), extraStat, affectsUser, 0);
                 statChangeDidntWork = ChangeStatBuffs(SET_STAT_BUFF_VALUE(1),
                                     gBattleCommunication[MOVE_EFFECT_BYTE] - MOVE_EFFECT_ATK_PLUS_1 + 1,
                                     affectsUser, 0);
-                if (extraStat != 0xFF)
-                    ChangeStatBuffs(SET_STAT_BUFF_VALUE(1), extraStat, affectsUser, 0);
 
                 if (statChangeDidntWork)
                 {
