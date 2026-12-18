@@ -3889,7 +3889,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_BLAZE_KICK] =
     {
-        .effect = EFFECT_BLAZE_KICK,
+        .effect = EFFECT_ATTACK_UP_HIT,
         .power = 100,
         .type = TYPE_FIRE,
         .accuracy = 100,
@@ -4292,7 +4292,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_MUDDY_WATER] =
     {
-        .effect = EFFECT_ACCURACY_DOWN_HIT,
+        .effect = EFFECT_ATTACK_UP_HIT,
         .power = 100,
         .type = TYPE_WATER,
         .accuracy = 100,
@@ -4526,7 +4526,7 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
 
     [MOVE_LEAF_BLADE] =
     {
-        .effect = EFFECT_HIGH_CRITICAL,
+        .effect = EFFECT_ATTACK_UP_HIT,
         .power = 90,
         .type = TYPE_GRASS,
         .accuracy = 100,
