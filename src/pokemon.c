@@ -3109,6 +3109,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     s32 damage = 0;
     s32 damageHelper;
     u8 type;
+    bool8 isPhysical;
     u16 attack, defense;
     u16 spAttack, spDefense;
     u8 defenderHoldEffect;
@@ -3125,6 +3126,9 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         type = gBattleMoves[move].type;
     else
         type = typeOverride & DYNAMIC_TYPE_MASK;
+
+    // Fire Punch is the requested special-category exception despite being Fire type.
+    isPhysical = IS_TYPE_PHYSICAL(type) && move != MOVE_FIRE_PUNCH;
 
     attack = attacker->attack;
     defense = defender->defense;
@@ -3173,7 +3177,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         if (attackerHoldEffect == sHoldEffectToType[i][0]
             && type == sHoldEffectToType[i][1])
         {
-            if (IS_TYPE_PHYSICAL(type))
+            if (isPhysical)
                 attack = (attack * (attackerHoldEffectParam + 100)) / 100;
             else
                 spAttack = (spAttack * (attackerHoldEffectParam + 100)) / 100;
@@ -3204,6 +3208,10 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         spAttack /= 2;
     if (attacker->ability == ABILITY_HUSTLE)
         attack = (150 * attack) / 100;
+    if (type == TYPE_ELECTRIC && ABILITY_ON_FIELD2(ABILITY_PLUS))
+        gBattleMovePower = (130 * gBattleMovePower) / 100;
+    else if (type != TYPE_ELECTRIC && type != TYPE_MYSTERY && ABILITY_ON_FIELD2(ABILITY_MINUS))
+        gBattleMovePower = (75 * gBattleMovePower) / 100;
     if (attacker->ability == ABILITY_PLUS && ABILITY_ON_FIELD2(ABILITY_MINUS))
         spAttack = (150 * spAttack) / 100;
     if (attacker->ability == ABILITY_MINUS && ABILITY_ON_FIELD2(ABILITY_PLUS))
@@ -3229,7 +3237,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)
         defense /= 2;
 
-    if (IS_TYPE_PHYSICAL(type))
+    if (isPhysical)
     {
         if (gCritMultiplier == 2)
         {
@@ -3284,7 +3292,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (type == TYPE_MYSTERY)
         damage = 0; // is ??? type. does 0 damage.
 
-    if (IS_TYPE_SPECIAL(type))
+    if (!isPhysical && type != TYPE_MYSTERY)
     {
         if (gCritMultiplier == 2)
         {
