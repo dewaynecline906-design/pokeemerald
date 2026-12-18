@@ -466,6 +466,10 @@ STATIC_ASSERT(sizeof(((struct BattleStruct *)0)->palaceFlags) * 8 >= MAX_BATTLER
 #define IS_TYPE_PHYSICAL(moveType) ((moveType) == TYPE_NORMAL || (moveType) == TYPE_FIGHTING || (moveType) == TYPE_FLYING || (moveType) == TYPE_GROUND || (moveType) == TYPE_ROCK || (moveType) == TYPE_BUG || (moveType) == TYPE_STEEL || (moveType) == TYPE_FIRE || (moveType) == TYPE_DRAGON || (moveType) == TYPE_DARK)
 #define IS_TYPE_SPECIAL(moveType) ((moveType) == TYPE_POISON || (moveType) == TYPE_GHOST || (moveType) == TYPE_WATER || (moveType) == TYPE_GRASS || (moveType) == TYPE_ELECTRIC || (moveType) == TYPE_PSYCHIC || (moveType) == TYPE_ICE)
 
+// Gen 3 type categories with the requested individual move exceptions.
+#define IS_MOVE_PHYSICAL(move, moveType) ((moveType) != TYPE_MYSTERY && ((move) == MOVE_ICE_PUNCH || (move) == MOVE_THUNDER_PUNCH || (move) == MOVE_MUDDY_WATER || (move) == MOVE_WATERFALL || (move) == MOVE_CRABHAMMER || (move) == MOVE_SHADOW_PUNCH || (move) == MOVE_ASTONISH || (move) == MOVE_MIST_BALL || (move) == MOVE_POISON_TAIL || (move) == MOVE_LEAF_BLADE || (move) == MOVE_NEEDLE_ARM || (move) == MOVE_AERIAL_ACE || ((move) != MOVE_FIRE_PUNCH && (move) != MOVE_DRAGON_BREATH && (move) != MOVE_TWISTER && (move) != MOVE_FAINT_ATTACK && IS_TYPE_PHYSICAL(moveType))))
+#define IS_MOVE_SPECIAL(move, moveType) ((moveType) != TYPE_MYSTERY && !IS_MOVE_PHYSICAL((move), (moveType)))
+
 #define TARGET_TURN_DAMAGED ((gSpecialStatuses[gBattlerTarget].physicalDmg != 0 || gSpecialStatuses[gBattlerTarget].specialDmg != 0))
 
 #define IS_BATTLER_OF_TYPE(battler, type) ((gBattleMons[battler].types[0] == type || gBattleMons[battler].types[1] == type))
