@@ -2648,9 +2648,23 @@ void SetMoveEffect(bool8 primary, u8 certain)
             case MOVE_EFFECT_SP_DEF_PLUS_1:
             case MOVE_EFFECT_ACC_PLUS_1:
             case MOVE_EFFECT_EVS_PLUS_1:
-                if (ChangeStatBuffs(SET_STAT_BUFF_VALUE(1),
+            {
+                u8 extraStat = 0xFF;
+                bool8 statChangeDidntWork;
+                if (gCurrentMove == MOVE_BLAZE_KICK)
+                    extraStat = STAT_SPEED;
+                else if (gCurrentMove == MOVE_MUDDY_WATER)
+                    extraStat = STAT_DEF;
+                else if (gCurrentMove == MOVE_LEAF_BLADE)
+                    extraStat = STAT_ATK;
+
+                statChangeDidntWork = ChangeStatBuffs(SET_STAT_BUFF_VALUE(1),
                                     gBattleCommunication[MOVE_EFFECT_BYTE] - MOVE_EFFECT_ATK_PLUS_1 + 1,
-                                    affectsUser, 0))
+                                    affectsUser, 0);
+                if (extraStat != 0xFF)
+                    ChangeStatBuffs(SET_STAT_BUFF_VALUE(1), extraStat, affectsUser, 0);
+
+                if (statChangeDidntWork)
                 {
                     gBattlescriptCurrInstr++;
                 }
@@ -2662,6 +2676,7 @@ void SetMoveEffect(bool8 primary, u8 certain)
                     gBattlescriptCurrInstr = BattleScript_StatUp;
                 }
                 break;
+            }
             case MOVE_EFFECT_ATK_MINUS_1:
             case MOVE_EFFECT_DEF_MINUS_1:
             case MOVE_EFFECT_SPD_MINUS_1:
