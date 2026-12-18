@@ -3127,7 +3127,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     else
         type = typeOverride & DYNAMIC_TYPE_MASK;
 
-    // Fire Punch is the requested special-category exception despite being Fire type.
+    // Apply the Gen 3 type categories plus the requested per-move category exceptions.
     isPhysical = IS_MOVE_PHYSICAL(move, type);
 
     attack = attacker->attack;
